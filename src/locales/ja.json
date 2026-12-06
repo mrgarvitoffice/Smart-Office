@@ -1,0 +1,107 @@
+{
+  "app": {
+    "name": "スマートオフィス",
+    "aiName": "オフィスAI",
+    "heyOffice": "ヘイ オフィス",
+    "voiceChat": "音声チャット",
+    "settings": "設定",
+    "backHome": "ホーム"
+  },
+  "hero": {
+    "badge": "ヘイ オフィス • Word・Excel・PowerPoint",
+    "title": "Office AIで何でも作成",
+    "subtitle": "洗練されたプレゼン資料、文書、ライブスプレッドシートを瞬時に作成。",
+    "placeholder": "作成したい資料や表を入力、または「Hey Office」と話しかけてください",
+    "qp1": "医療分野のAI活用について8枚のプレゼンを作成",
+    "qp2": "数式付きのQ4 SaaS予算シートを作成",
+    "qp3": "再生可能エネルギー動向の企画書を作成",
+    "qp4": "自律型ロボティクス企業のピッチデックを作成"
+  },
+  "create": {
+    "heading": "新規作成",
+    "import": "読み込み (.pptx, .docx, .xlsx)",
+    "importing": "読み込み中...",
+    "pptTitle": "プレゼンテーション",
+    "pptSub": "32種のスタジオデザイン、フローチャート＆ベントスライド",
+    "wordTitle": "ドキュメント",
+    "wordSub": "ページレイアウト、見出し構成＆図表",
+    "excelTitle": "スプレッドシート",
+    "excelSub": "リアルタイム数式、ヒートマップ、ゴールシーク＆グラフ"
+  },
+  "templates": {
+    "heading": "テンプレート",
+    "useTemplate": "このテンプレートを使う →",
+    "catAll": "すべて",
+    "catSchool": "学校・大学",
+    "catBusiness": "ビジネス",
+    "catFinance": "財務・会計",
+    "catCareer": "キャリア・オフィス"
+  },
+  "recent": {
+    "heading": "最近のファイル",
+    "clearAll": "すべて削除",
+    "searchPlaceholder": "ファイルを検索...",
+    "empty": "最近のファイルはありません。テンプレートまたはOffice AIで作成しましょう。",
+    "rename": "名前変更",
+    "duplicate": "複製",
+    "delete": "削除",
+    "star": "お気に入り"
+  },
+  "settings": {
+    "title": "ワークスペース設定・環境設定",
+    "subtitle": "表示言語、フォントサイズ、テーマ、プライバシー、監査ログを管理します。",
+    "tabGeneral": "環境設定",
+    "tabPrivacy": "メモリとプライバシー",
+    "tabAudit": "操作ログ",
+    "language": "表示言語 (Language)",
+    "fontSize": "文字サイズ",
+    "decrease": "小さく (A-)",
+    "increase": "大きく (A+)",
+    "theme": "外観テーマ",
+    "lightTheme": "デイライトスタジオ",
+    "darkTheme": "オブシディアン・グロウ",
+    "localTitle": "ローカル保存が有効",
+    "localBody": "すべてのドキュメントと編集内容はブラウザ内に安全に自動保存されます。マイクはタップするまで常にオフです。",
+    "privacyTitle": "プライバシーとマイク保護",
+    "privacyBody": "ファイルはデバイス上に保存されます。音声録音は明示的な操作時のみ開始され、タブ移動や停止フレーズで即座に終了します。",
+    "savePrefLabel": "会話の好みを記憶する",
+    "savePrefSub": "デザインや書式の好みを次回以降に活かします",
+    "remembered": "保存された設定・好み",
+    "clearAll": "すべて削除",
+    "noPrefs": "保存された設定はまだありません。",
+    "recentActivity": "最近のOffice AI操作履歴",
+    "clearLog": "履歴を消去",
+    "noActivity": "AIの編集履歴はまだありません。",
+    "feedbackTitle": "フィードバック・お問い合わせ",
+    "feedbackSub": "ご意見・ご要望や不具合の報告はこちらへお送りください：",
+    "sendFeedback": "メールを送る",
+    "termsLink": "利用規約を見る",
+    "close": "閉じる",
+    "done": "完了"
+  },
+  "header": {
+    "check": "検証",
+    "export": "書き出し",
+    "exporting": "書き出し中...",
+    "saving": "保存中...",
+    "saved": "保存済み"
+  },
+  "footer": {
+    "tagline": "モバイルからノートPCまで快適で洗練された操作性を実現。",
+    "terms": "利用規約",
+    "feedback": "フィードバック",
+    "rights": "© 2026 Smart Office"
+  },
+  "terms": {
+    "title": "利用規約 (Terms & Conditions)",
+    "updated": "最終更新日: 2026年12月",
+    "s1Title": "1. ローカルデータと保存",
+    "s1Body": "Smart Officeで作成・編集された資料はブラウザのIndexedDBにローカル保存されます。大切な資料は定期的にファイルへ書き出して保管してください。",
+    "s2Title": "2. AI支援と内容確認",
+    "s2Body": "Office AIは文章作成、スライド構成、数式生成を支援します。共有・提出前に数値や文章の正確性をご自身でご確認ください。",
+    "s3Title": "3. マイクと音声プライバシー",
+    "s3Body": "マイク録音が自動で開始されることはありません。ユーザーが明示的に操作した際のみ起動し、タブ非表示時には自動停止します。",
+    "s4Title": "4. お問い合わせ",
+    "s4Body": "フィードバックやご要望は mrgarvitbusiness@gmail.com までご連絡ください。"
+  }
+}

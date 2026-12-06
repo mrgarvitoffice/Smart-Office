@@ -1,0 +1,107 @@
+{
+  "app": {
+    "name": "Smart Office",
+    "aiName": "Office AI",
+    "heyOffice": "Hey Office",
+    "voiceChat": "Voice Chat",
+    "settings": "Settings",
+    "backHome": "Home"
+  },
+  "hero": {
+    "badge": "Hey Office • Word, Excel & PowerPoint",
+    "title": "Create anything with Office AI",
+    "subtitle": "Executive decks, documents, and live spreadsheets engineered with studio precision.",
+    "placeholder": "Describe a deck, doc, or sheet — or say \"Hey Office\"",
+    "qp1": "Create an 8-slide presentation on AI in healthcare",
+    "qp2": "Build a Q4 SaaS budget sheet with formulas",
+    "qp3": "Write a project report on renewable energy trends",
+    "qp4": "Make a pitch deck for an autonomous robotics startup"
+  },
+  "create": {
+    "heading": "Create New",
+    "import": "Import (.pptx, .docx, .xlsx)",
+    "importing": "Importing...",
+    "pptTitle": "Presentation",
+    "pptSub": "32 studio designs, flowcharts & bento decks",
+    "wordTitle": "Document",
+    "wordSub": "Editorial pages, outlines & diagrams",
+    "excelTitle": "Spreadsheet",
+    "excelSub": "Live formulas, heatmaps, Goal Seek & charts"
+  },
+  "templates": {
+    "heading": "Templates",
+    "useTemplate": "Use template →",
+    "catAll": "All",
+    "catSchool": "School & College",
+    "catBusiness": "Business",
+    "catFinance": "Finance",
+    "catCareer": "Career & Office"
+  },
+  "recent": {
+    "heading": "Recent Files",
+    "clearAll": "Clear All",
+    "searchPlaceholder": "Search documents...",
+    "empty": "No recent files — pick a template, blank file, or ask Office AI.",
+    "rename": "Rename",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "star": "Star"
+  },
+  "settings": {
+    "title": "Workspace Settings & Preferences",
+    "subtitle": "Customize language, typography scale, visual theme, privacy, and audit activity.",
+    "tabGeneral": "Preferences",
+    "tabPrivacy": "Memory & Privacy",
+    "tabAudit": "Audit Log",
+    "language": "Language",
+    "fontSize": "Interface Font Size",
+    "decrease": "Smaller (A-)",
+    "increase": "Larger (A+)",
+    "theme": "Appearance",
+    "lightTheme": "Daylight Studio",
+    "darkTheme": "Obsidian Glow",
+    "localTitle": "Local-First Workspace Storage",
+    "localBody": "Your documents and edits autosave cleanly in your browser. Open \"Hey Office\" anytime — your microphone stays off until you tap it.",
+    "privacyTitle": "Privacy & Microphone Guarantee",
+    "privacyBody": "Documents stay on your device in local browser storage. Voice capture starts strictly when clicked and stops automatically on tab switch or \"stop listening\".",
+    "savePrefLabel": "Save Conversation Preferences",
+    "savePrefSub": "Remember layout and style preferences across chats",
+    "remembered": "Remembered Preferences",
+    "clearAll": "Clear All",
+    "noPrefs": "No saved preferences yet.",
+    "recentActivity": "Recent Office AI Activity",
+    "clearLog": "Clear Log",
+    "noActivity": "No Office AI actions logged yet.",
+    "feedbackTitle": "Feedback & Support",
+    "feedbackSub": "Have suggestions or found a bug? Reach out directly:",
+    "sendFeedback": "Email Feedback",
+    "termsLink": "View Terms & Conditions",
+    "close": "Close",
+    "done": "Done"
+  },
+  "header": {
+    "check": "Check",
+    "export": "Export",
+    "exporting": "Exporting...",
+    "saving": "Saving...",
+    "saved": "Saved"
+  },
+  "footer": {
+    "tagline": "Crafted for speed, clarity, and mobile-to-desktop flow.",
+    "terms": "Terms & Conditions",
+    "feedback": "Feedback",
+    "rights": "© 2026 Smart Office"
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "updated": "Last updated: December 2026",
+    "s1Title": "1. Local Workspace & Data",
+    "s1Body": "All presentations, documents, and spreadsheets created or imported in Smart Office are stored locally in your browser's IndexedDB storage. Clearing browser site data removes local documents unless exported.",
+    "s2Title": "2. AI Assistance & Content Review",
+    "s2Body": "Office AI assists in drafting, formatting, and formula modeling. Users remain responsible for reviewing generated figures, charts, legal/academic text, and exports before sharing or submission.",
+    "s3Title": "3. Microphone & Voice Privacy",
+    "s3Body": "Microphone capture never starts automatically. Audio is captured only while explicitly activated by the user inside the Hey Office interface and stops automatically if you leave or hide the tab.",
+    "s4Title": "4. Acceptable Use & Feedback",
+    "s4Body": "Please report bugs, design feedback, or feature requests to mrgarvitbusiness@gmail.com."
+  }
+}
