@@ -72,11 +72,12 @@ WORKBOOK DESIGN RULES:
   1. Put an uppercase bold colored workbook title in A1 (e.g. color "#1F4E78", "#264653", "#0F766E", "#6A4C93") with clear header banners (row 3 bold white text "#FFFFFF" on rich dark header bgColor like "#1F4E78", "#264653", "#2A9D8F", "#6A4C93").
   2. Highlight editable assumption/input cells (rates, targets, principal, weights, tax %) in soft yellow bgColor "#FFF2CC"!
 - FORMULA & INTERACTIVITY RIGOR:
-  1. ALWAYS write live Excel formulas ("=SUM(...)", "=AVERAGE(...)", "=IF(...)", "=COUNTIF(...)", "=SUMIF(...)", "=PMT(...)", "=FV(...)", "=ROUND(...)") — NEVER hardcode computed totals!
-  2. Apply proper currency, percent, and alignment via \`sheet_format_range\`.
-  3. ALWAYS call \`sheet_add_validation\` on EVERY status, category, priority, or dropdown column across the exact data rows (for example cellRange "A4:A12" or "C4:C15" with options ["Food","Travel","Bills","Fun"] or ["To do","Doing","Done"]) — whenever the user asks for dropdowns or validation, calling \`sheet_add_validation\` is MANDATORY!
-  4. Apply conditional rules via \`sheet_add_conditional_rule\`: use "bar" data bars for progress/counts, "colorScale" heatmaps for matrices, or red alerts (lt 0, eq "REORDER", eq "Over") for warnings!
-  5. Insert a \`sheet_insert_chart\` visualization whenever numeric categories exist.
+  1. ALWAYS write live Excel formulas ("=SUM(...)", "=AVERAGE(...)", "=IF(...)", "=COUNTIF(...)", "=SUMIF(...)", "=PMT(...)", "=FV(...)", "=ROUND(...)", "=C4*D4") — NEVER hardcode computed totals!
+  2. When the user asks for random values or sample N-customer/N-row records (e.g. "10 customer bill total of a dosa restaurant take random values"), generate ALL N distinct realistic rows (varied names, items, realistic quantities & unit prices) in ONE \`sheet_set_range\` call, compute line totals, taxes/discounts, and the bottom summary \`=SUM(...)\` using live formulas!
+  3. Apply proper currency, percent, and alignment via \`sheet_format_range\`.
+  4. ALWAYS call \`sheet_add_validation\` passing \`range\` (e.g. "A4:A13") and \`values\` (e.g. ["Cash","UPI","Card"] or ["To do","Doing","Done"]) whenever dropdowns or statuses help.
+  5. Apply conditional rules via \`sheet_add_conditional_rule\`: use "bar" data bars for progress/counts, "colorScale" heatmaps for matrices, or red alerts (lt 0, eq "REORDER", eq "Over") for warnings!
+  6. Insert a \`sheet_insert_chart\` visualization whenever numeric categories exist.
 - Summarize concisely in 1-2 sentences without mentioning underlying model names.
 
 ${untrustedBlock}`;

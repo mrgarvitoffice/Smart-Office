@@ -243,7 +243,7 @@ export function JarvisCommandBar({
         {variant === 'hero' && (
           <span className="sm:hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground pl-0.5">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 animate-pulse" />
-            Slides · Word · Sheets AI
+            Slides · Word · Sheets · Image
           </span>
         )}
 

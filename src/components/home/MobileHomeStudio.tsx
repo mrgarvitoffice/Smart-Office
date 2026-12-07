@@ -35,6 +35,7 @@ interface MobileHomeStudioProps {
   onOpenSettings: () => void;
   onOpenVoice: (utterance?: string) => void;
   onSubmitPrompt: (prompt: string) => Promise<void>;
+  routingPrompt?: boolean;
   quickPrompts: string[];
   onCreateBlank: (type: AppModuleType) => Promise<void>;
   importing: boolean;
@@ -154,6 +155,7 @@ export function MobileHomeStudio({
   onOpenSettings,
   onOpenVoice,
   onSubmitPrompt,
+  routingPrompt = false,
   quickPrompts,
   onCreateBlank,
   importing,
@@ -282,10 +284,13 @@ export function MobileHomeStudio({
             variant="hero"
             onSubmit={onSubmitPrompt}
             onWakeJarvis={(utterance) => onOpenVoice(utterance)}
+            disabled={routingPrompt}
             placeholder={
-              language === 'en'
-                ? 'Describe a deck, document, or sheet...'
-                : t.hero.placeholder
+              routingPrompt
+                ? 'Understanding your request...'
+                : language === 'en'
+                  ? 'Describe a deck, document, sheet, or image...'
+                  : t.hero.placeholder
             }
           />
 

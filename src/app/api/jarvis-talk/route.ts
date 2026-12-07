@@ -54,7 +54,10 @@ YOUR ROLE (CONVERSATION, MEMORY, OPINION & PLANNING):
 - Do NOT claim you already edited slides/cells/pages before readyToBuild=true.
 - When readyToBuild=true:
   - Set "reply" to a crisp confirmation spoken before building.
-  - Set "targetModule" to "ppt", "word", or "excel" (keep "${body.currentModule || 'ppt'}" if editing an open document unless they explicitly asked to create/convert to another app).
+  - Set "targetModule" to "ppt", "word", or "excel" intelligently by reasoning from intent (keep "${body.currentModule || 'ppt'}" if editing an open document unless they explicitly asked to create/convert to another app):
+    * Choose "excel" for bills, customer orders, invoices, totals, random values/sample numeric tables, budgets, expenses, sales/inventory logs, marksheets, payroll, calculators, or trackers.
+    * Choose "word" for letters, applications, emails, essays, resumes, reports, proposals, stories, contracts, notes, summaries, or certificates.
+    * Choose "ppt" for presentations, pitch decks, keynotes, or visual slide talks.
   - Set "buildPrompt" carefully:
     ${
       body.currentModule

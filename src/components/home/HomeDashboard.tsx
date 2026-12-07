@@ -32,7 +32,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useTranslations } from '@/lib/i18n';
 import { createId } from '@/lib/id';
-import { detectTargetModule, routePromptToNewDocument } from '@/lib/jarvis/intent';
+import {
+  detectTargetModule,
+  resolvePromptIntentWithAI,
+  routePromptToNewDocument,
+} from '@/lib/jarvis/intent';
+import { AIImageStudioDialog } from '@/components/home/AIImageStudioDialog';
 import { MobileHomeStudio } from '@/components/home/MobileHomeStudio';
 import {
   clearAllDocumentsFromDB,
@@ -80,6 +85,13 @@ export function HomeDashboard() {
   const [renameDraft, setRenameDraft] = useState('');
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
   const [voiceInitialUtterance, setVoiceInitialUtterance] = useState<string | null>(null);
+  const [routingPrompt, setRoutingPrompt] = useState(false);
+  const [imageStudio, setImageStudio] = useState<{
+    open: boolean;
+    prompt: string;
+    title: string;
+    style: string;
+  }>({ open: false, prompt: '', title: '', style: 'Modern Editorial' });
 
   const quickPrompts = useMemo(
     () => [t.hero.qp1, t.hero.qp2, t.hero.qp3, t.hero.qp4],
@@ -186,9 +198,30 @@ export function HomeDashboard() {
   };
 
   const handleJarvisPrompt = async (prompt: string) => {
-    const { doc, route } = await routePromptToNewDocument(prompt);
-    setPendingPrompt({ docId: doc.id, prompt });
-    router.push(route);
+    const trimmed = prompt.trim();
+    if (!trimmed || routingPrompt) return;
+    setRoutingPrompt(true);
+    try {
+      const resolved = await resolvePromptIntentWithAI(trimmed);
+      if (resolved.target === 'image') {
+        setImageStudio({
+          open: true,
+          prompt: trimmed,
+          title: resolved.title,
+          style: resolved.imageStyle || 'Modern Editorial',
+        });
+        return;
+      }
+      const { doc, route } = await routePromptToNewDocument(
+        trimmed,
+        resolved.target,
+        resolved.title
+      );
+      setPendingPrompt({ docId: doc.id, prompt: trimmed });
+      router.push(route);
+    } finally {
+      setRoutingPrompt(false);
+    }
   };
 
   const handleCreateBlank = async (type: AppModuleType) => {
@@ -269,6 +302,7 @@ export function HomeDashboard() {
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenVoice={openVoiceJarvis}
         onSubmitPrompt={handleJarvisPrompt}
+        routingPrompt={routingPrompt}
         quickPrompts={quickPrompts}
         onCreateBlank={handleCreateBlank}
         importing={importing}
@@ -385,7 +419,8 @@ export function HomeDashboard() {
               variant="hero"
               onSubmit={handleJarvisPrompt}
               onWakeJarvis={(utterance) => openVoiceJarvis(utterance)}
-              placeholder={t.hero.placeholder}
+              disabled={routingPrompt}
+              placeholder={routingPrompt ? 'Understanding your request...' : t.hero.placeholder}
             />
 
             <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 pt-1 pb-1 overflow-x-auto sm:overflow-visible max-w-full">
@@ -757,6 +792,13 @@ export function HomeDashboard() {
         onOpenChange={setVoiceModalOpen}
         initialUtterance={voiceInitialUtterance}
         onBuildReady={handleVoiceBuildReady}
+      />
+      <AIImageStudioDialog
+        open={imageStudio.open}
+        onOpenChange={(open) => setImageStudio((prev) => ({ ...prev, open }))}
+        initialPrompt={imageStudio.prompt}
+        initialTitle={imageStudio.title}
+        initialStyle={imageStudio.style}
       />
     </div>
   );
